@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-book-green-light: #F2FAF4;
+  --color-book-green-primary: #7BB686;
+  --color-book-green-deep: #2D4F35;
+  --color-book-white: #FFFFFF;
+  --color-book-cream: #FDFBF7;
+  --color-book-ink: #1A1A1A;
+  --color-book-bg-dark: #0A0C0A;
+}
+
+@layer base {
+  body {
+    @apply bg-book-bg-dark text-white font-sans antialiased selection:bg-book-green-primary selection:text-white overflow-x-hidden;
+  }
+}
+
+.book-texture-bg {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+    url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=1200');
+  background-size: cover;
+  background-position: center;
+}
+
+.booklet-card {
+  @apply shadow-[0_40px_100px_-20px_rgba(0,0,0,0.7)] rounded-[4px] relative overflow-hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to right, transparent, rgba(0,0,0,0.1), transparent);
+    z-index: 10;
+  }
+}
+
+.white-field {
+  @apply bg-white shadow-sm border border-stone-200 rounded-lg;
+}
+
+.input-field {
+  @apply w-full px-6 py-5 bg-transparent border-none focus:outline-none text-book-ink font-serif text-xl placeholder:text-stone-300;
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #7BB686 0%, #4D8B5E 100%);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-white to-book-green-primary;
+}
+
+.page-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: linear-gradient(to right, rgba(0,0,0,0.15), transparent);
+  pointer-events: none;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* Custom Scrollbar for Results */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}

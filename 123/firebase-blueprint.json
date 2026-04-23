@@ -1,0 +1,25 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "User Lead",
+      "description": "Information collected from users during onboarding and newsletter signup.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "country": { "type": "string" },
+        "language": { "type": "string" },
+        "profession": { "type": "string" },
+        "wantsNewsletter": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Collection of user leads."
+    }
+  }
+}

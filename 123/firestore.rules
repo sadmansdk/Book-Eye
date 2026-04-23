@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == 'sadmansdk@gmail.com';
+    }
+
+    function isValidLead(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() < 200 &&
+             data.email is string && data.email.size() > 0 && data.email.size() < 200 &&
+             data.createdAt == request.time;
+    }
+
+    match /leads/{leadId} {
+      // Anyone can create a lead if it's formatted correctly
+      allow create: if isValidLead(request.resource.data);
+      
+      // Only the specific admin can list or read leads
+      allow read, list: if isAdmin();
+      
+      // Admins can manage leads
+      allow update, delete: if isAdmin();
+    }
+  }
+}
